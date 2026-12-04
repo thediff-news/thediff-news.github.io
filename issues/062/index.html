@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Diff No. 062: Forty-eight hours after the NSA order, the industry answered: Cloudflare pulls its fully post-quantum target from 2029 to 2027, and OpenEuroLLM shipped its first model, fully open.</title>
+<meta name="description" content="Forty-eight hours after the NSA order, the industry answered: Cloudflare pulls its fully post-quantum target from 2029 to 2027, and OpenEuroLLM shipped its first model, fully open.">
+</head>
+<body style="margin:0;padding:0;background:#F3EEE4;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Forty-eight hours after the NSA order, the industry answered: Cloudflare pulls its fully post-quantum target from 2029 to 2027, and OpenEuroLLM shipped its first model, fully open. Plus the quiet ones nobody talks about.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3EEE4" style="background:#F3EEE4;">
+<tr>
+<td align="center" style="padding:22px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;table-layout:fixed;">
+<tr>
+<td style="padding:0 0 14px 0;font:700 14px/1 system-ui,sans-serif;">
+<a href="../../" style="color:#151515;text-decoration:none">&larr; All issues</a>
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 12px 0;">
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 14px 0;">
+<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:46px;font-weight:900;letter-spacing:-2px;color:#151515;">The Diff</span> &nbsp;<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">No. 062</span>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;padding-top:4px;">Friday, 4 December 2026 &nbsp;·&nbsp; AI dev news, only what is verified</div>
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 18px 0;">
+<img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8XW5ACYZGC7G61ZND6QJ3T2.01M8XW5AWP5A00KPWV22ZYWQX8.png&w=1999&h=1125&f=webp&fit=cover&position=center" alt="Cloudflare Project Quantum Leap banner" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:18px;">
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 12px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.8px;color:#151515;margin:0 0 14px 0;">Forty-eight hours after the NSA order, the industry answered: Cloudflare pulls its fully post-quantum target from 2029 to 2027, and OpenEuroLLM shipped its first model, fully open.</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Cloudflare’s cryptography team - with its CTO - says the joint NSA/CISA statement and AI-accelerated research moved the date: every product post-quantum by the end of 2027, vendors mandated to follow.</p>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Also today: OpenEuroLLM’s Prelude 9B, a base model whose weights, data, code and training logs are all public; Tailscale ships the hybrid WireGuard handshake; and a terminal built for agents leaves the waitlist.</p>
+<p style="margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:19px;font-weight:800;color:#F54E00;">The deadline moved from 2029 to 2027. Your homework did not.</p>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 0 0 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#151515;padding-bottom:6px;">IN THIS ISSUE</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding:10px 0;border-top:1px solid #E0D8C8;" width="132" valign="middle">
+<img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8XW5ACYZGC7G61ZND6QJ3T2.01M8XW5AWP5A00KPWV22ZYWQX8.png&w=1999&h=1125&f=webp&fit=cover&position=center" width="120" alt="🛡️ Cloudflare: fully post-quantum by the end of 2027, two years ahead of schedule." style="display:block;width:120px;height:auto;border:0;border-radius:10px;">
+</td>
+<td style="padding:10px 0 10px 12px;border-top:1px solid #E0D8C8;" valign="middle">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;color:#F54E00;">01</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:900;line-height:1.2;color:#151515;">🛡️ Cloudflare: fully post-quantum by the end of 2027, two years ahead of schedule.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#625E57;">The new Project Quantum Leap: a 2029 plan accelerated after “AI-accelerated research” and this week’s joint NSA/CISA/ONCD statement. First post-quantum certificates early 2027.</div>
+</td>
+</tr>
+<tr>
+<td style="padding:10px 0;border-top:1px solid #E0D8C8;" width="132" valign="middle">
+<img src="https://openeurollm.eu/opengraph-image.jpg" width="120" alt="🇪🇺 Prelude 9B: OpenEuroLLM’s first model ships fully open - weights, data, code and training logs." style="display:block;width:120px;height:auto;border:0;border-radius:10px;">
+</td>
+<td style="padding:10px 0 10px 12px;border-top:1px solid #E0D8C8;" valign="middle">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;color:#F54E00;">02</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:900;line-height:1.2;color:#151515;">🇪🇺 Prelude 9B: OpenEuroLLM’s first model ships fully open - weights, data, code and training logs.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#625E57;">OpenEuroLLM’s first release: a dense 9B base model trained on roughly 10 trillion tokens, 35 languages, everything Apache 2.0 - down to the W&amp;B run logs. Instruct version in the coming weeks.</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 0 6px 0;">
+<div style="background:#F54E00;border-radius:14px;padding:16px 20px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:900;letter-spacing:1px;color:#ffffff;">🔥 VIRAL</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;color:#ffffff;padding-top:3px;">The loud ones on Hacker News. Numbers are a morning snapshot.</div>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:26px 0 8px 0;">
+<img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8XW5ACYZGC7G61ZND6QJ3T2.01M8XW5AWP5A00KPWV22ZYWQX8.png&w=1999&h=1125&f=webp&fit=cover&position=center" alt="Cloudflare Project Quantum Leap banner" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;">
+<div style="padding:14px 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">01</span> &nbsp;<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;font-weight:700;">blog.cloudflare.com, Dec 3 · 788 HN points</span>
+</div>
+<h2 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.6px;color:#151515;margin:6px 0 6px 0;">🛡️ Cloudflare: fully post-quantum by the end of 2027, two years ahead of schedule.</h2>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;color:#625E57;margin:0 0 16px 0;">The new Project Quantum Leap: a 2029 plan accelerated after “AI-accelerated research” and this week’s joint NSA/CISA/ONCD statement. First post-quantum certificates early 2027.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">SCENE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">The post went up December 3, a day after the government directive, bylined by cryptographers JP Aumasson, Mari Galicer and Sharon Goldberg with CTO John Graham-Cumming. Their words: “Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.” The stated reason: “AI-accelerated research has given us a second reason, and a reason to move faster,” alongside the December 2 joint NSA, CISA and ONCD statement on AI-assisted cryptographic discoveries.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">THE TIMELINE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Its table: by the end of 2026, all key system components support post-quantum cryptography. Q1 2027: Cloudflare is ready to issue post-quantum Merkle Tree Certificates - the first MTCs arrive early 2027 and, like all its post-quantum upgrades, will be free. Q2 2027: internal and customer-facing interfaces support post-quantum JWT and post-quantum encrypted and authenticated TLS and SSH. End of 2027: all products and internal infrastructure fully post-quantum, and critical vendors mandated to use it to protect Cloudflare’s data. The Chrome MTC pilot ran and concluded earlier this year; the WebPKI redesign around it is still in progress.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">WHAT IS ALREADY DONE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Per Cloudflare’s numbers: 73% of human and browser connections to its network are already protected with post-quantum encryption - because harvest-now-decrypt-later made encryption the urgent half. The other half is identity: every one of those connections still authenticates with a classical certificate. That part starts changing only when the first PQ certificates arrive in early 2027.</p>
+<div style="border:2px solid #151515;border-radius:12px;padding:12px 14px;margin:2px 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#FFD60A;color:#151515;padding:4px 10px;border-radius:99px;">Watch</span> <span style="font-size:12px;font-weight:900;letter-spacing:1px;color:#625E57;">&nbsp;VERDICT</span>
+</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#151515;">If you are on Cloudflare, your encryption side is mostly handled; the watch item is certificates and what your own origin still negotiates. Cloudflare’s own line: “We can’t do this alone” - the 2027 date only works if browsers, standards bodies and vendors move too.</p>
+</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;">
+<a href="https://blog.cloudflare.com/project-quantum-leap/" style="color:#151515;font-weight:700;">Cloudflare: the announcement</a> &nbsp;·&nbsp; <a href="https://blog.cloudflare.com/post-quantum-roadmap/" style="color:#151515;font-weight:700;">The original 2029 plan</a> &nbsp;·&nbsp; <a href="https://news.ycombinator.com/item?id=50744609" style="color:#151515;font-weight:700;">Hacker News: the thread</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:26px 0 8px 0;">
+<img src="https://openeurollm.eu/opengraph-image.jpg" alt="Prelude 9B - OpenEuroLLM" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;">
+<div style="padding:14px 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">02</span> &nbsp;<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;font-weight:700;">openeurollm.eu, Dec 3 · 835 HN points</span>
+</div>
+<h2 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.6px;color:#151515;margin:6px 0 6px 0;">🇪🇺 Prelude 9B: OpenEuroLLM’s first model ships fully open - weights, data, code and training logs.</h2>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;color:#625E57;margin:0 0 16px 0;">OpenEuroLLM’s first release: a dense 9B base model trained on roughly 10 trillion tokens, 35 languages, everything Apache 2.0 - down to the W&amp;B run logs. Instruct version in the coming weeks.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">SCENE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Prelude is the first official model from OpenEuroLLM, the consortium co-funded by the EU’s Digital Europe programme to build open European language models. It hit #1 on Hacker News overnight. The name is deliberate: a prelude to a family of models the consortium says comes next.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">WHAT IS ACTUALLY OPEN</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">More than weights: the training data, the training configuration and code, intermediate and post-annealing checkpoints, evaluation results and the Weights &amp; Biases logs of the whole run - all Apache 2.0. A 9B dense, text-only base model on Qwen 3 architecture (36 layers, RoPE, WSD schedule), trained on CINECA’s Leonardo supercomputer on 1,024 GPUs across roughly 10T tokens in 35 languages - about 80% English, math and code - with its own 256k tokenizer and a 4K context trained out to 256k. Runs on transformers, vLLM and SGLang.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">WHAT IT IS NOT</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">A base model. No instruction tuning, no alignment, no refusals - the consortium says so itself. Strongest in high-resource languages; a post-trained version is promised “in the next few weeks.” Treat it as a foundation to fine-tune, not a chat model to deploy.</p>
+<div style="border:2px solid #151515;border-radius:12px;padding:12px 14px;margin:2px 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#12B76A;color:#ffffff;padding:4px 10px;border-radius:99px;">Try today</span> <span style="font-size:12px;font-weight:900;letter-spacing:1px;color:#625E57;">&nbsp;VERDICT</span>
+</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#151515;">If you fine-tune, this is the most inspectable base at this size: the data mix, checkpoints and the full training run are public - see tonight’s TRY. If you want a chat model, wait for the instruct version.</p>
+</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;">
+<a href="https://openeurollm.eu/blog/prelude-announcement" style="color:#151515;font-weight:700;">OpenEuroLLM: the announcement</a> &nbsp;·&nbsp; <a href="https://news.ycombinator.com/item?id=50749376" style="color:#151515;font-weight:700;">Hacker News: the thread</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 0 8px 0;">
+<div style="background:#ffffff;border:2px solid #151515;border-radius:14px;padding:18px 20px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#F54E00;padding-bottom:8px;">📊 THE ATTENTION GAP</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;margin:0 0 10px 0;">Encryption moved. Identity didn’t. Cloudflare says 73% of human connections to its network are already post-quantum-encrypted - but every one of them still authenticates with a classical certificate. The first post-quantum certificates arrive early 2027.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding:3px 8px 3px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#151515;" width="38%">Cloudflare human traffic, PQ encryption</td>
+<td style="padding:3px 0;" width="40%">
+<div style="height:14px;width:100%;background:#F54E00;border-radius:7px;">
+</div>
+</td>
+<td style="padding:3px 0 3px 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#151515;" align="right">73%</td>
+</tr>
+<tr>
+<td style="padding:3px 8px 3px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#151515;" width="38%">Tranco top 10k negotiating hybrid key exchange</td>
+<td style="padding:3px 0;" width="40%">
+<div style="height:14px;width:82%;background:#F54E00;border-radius:7px;">
+</div>
+</td>
+<td style="padding:3px 0 3px 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#151515;" align="right">~60%</td>
+</tr>
+<tr>
+<td style="padding:3px 8px 3px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#151515;" width="38%">Post-quantum WebPKI certificates</td>
+<td style="padding:3px 0;" width="40%">
+<div style="height:14px;width:2%;background:#7A3DDB;border-radius:7px;">
+</div>
+</td>
+<td style="padding:3px 0 3px 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#151515;" align="right">early 2027</td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:22px 0 8px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#151515;padding-bottom:8px;">ALSO ON THE RADAR</div>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>Rex leaves the waitlist: the terminal built for agents is free for everyone.</b> From Superlogical (727 points): a native terminal frontend over a multiplexer backend - sessions live on a server, survive disconnects, reboots and crashes, and follow you to any device. Agents and scripts drive it directly through the CLI (rex run, rex wait, rex capture), and Activity Mode groups everything into working, waiting on you and done, so a blocked agent pings you. macOS, iPhone and iPad clients; Linux, Windows and FreeBSD servers. No account, no telemetry, self-hostable. Nearly 140,000 waitlist signups were invited during the two-month beta; tens of thousands now use it daily, Superlogical says. <a href="https://www.superlogical.com/updates/rex-available-to-everyone" style="color:#151515;font-weight:700;">superlogical.com →</a>
+</p>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>Tailscale ships the hybrid handshake WireGuard’s author described: WireGuard plus ephemeral ML-KEM-768.</b> Two days after Jason Donenfeld’s mailing-list guidance (356 points), Tailscale v1.106 does it in production: when both ends run 1.106 or newer, connections automatically negotiate a hybrid of classical WireGuard and an ephemeral ML-KEM-768 post-quantum key exchange, so traffic recorded today stays sealed against future quantum attacks. Either side older, and it falls back to plain WireGuard. The protocol design was reviewed by cryptographer Deirdre Connolly - Tailscale’s claim, their review. <a href="https://tailscale.com/blog/pqc-key-exchange" style="color:#151515;font-weight:700;">tailscale.com →</a>
+</p>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>How far behind are open-weight models? About three months, by one index.</b> Sebastian Raschka’s analysis (574 points) using Artificial Analysis’ Progress Index v1: the best open-weight model today, Kimi K3.1 Pro, scores at the level Claude Fable 5.1 reached 93 days earlier; the best US open weight, Amazon’s Ergo, at the level Claude Fable 5 reached 177 days earlier. By this measure the Chinese and US open-weight leaders are about three months apart. One index, one method - his caveat too. <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" style="color:#151515;font-weight:700;">sebastianraschka.com →</a>
+</p>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>MiniMax-M4: an open-weight natively multimodal MoE, announced without the weights.</b> The technical report and repo (445 points) describe MiniMax-M4, a natively multimodal mixture-of-experts model, but the repo’s release status today reads: “We will release the weights soon.” An announcement, not a release - worth a bookmark, not a benchmark run yet. <a href="https://github.com/MiniMax-AI/MiniMax-M4" style="color:#151515;font-weight:700;">github.com/MiniMax-AI →</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:22px 0 8px 0;">
+<div style="background:#ffffff;border:2px solid #151515;border-radius:14px;padding:16px 18px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#F54E00;padding-bottom:8px;">📺 VIDEO OF THE DAY</div>
+<a href="https://www.youtube.com/watch?v=pkH_WJApzH0" style="text-decoration:none;">
+<img src="https://i.ytimg.com/vi/pkH_WJApzH0/hqdefault.jpg" alt="Rex demo video thumbnail" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:10px;">
+</a>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:20px;font-weight:900;line-height:1.25;color:#151515;padding:10px 0 2px 0;">Rex Demo: Remote Copy/Paste, Drag/Drop, and Port Forwarding - Mitchell Hashimoto</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;padding-bottom:8px;">YouTube · Mitchell Hashimoto · a walkthrough of today’s terminal</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:#151515;">Hashimoto demos the parts of Rex that make remote machines feel local: clicking a localhost link on a remote dev server, dragging a file into a remote session, copying on one machine and pasting on another. Verified as his channel and his demo via YouTube metadata; linked as a pointer, not a review.</p>
+<p style="margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;">
+<a href="https://www.youtube.com/watch?v=pkH_WJApzH0" style="color:#151515;font-weight:700;">Watch on YouTube &rarr;</a>
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:12px 0 8px 0;">
+<div style="background:#F54E00;border-radius:14px;padding:20px 22px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#ffffff;">🧪 ONE THING TO TRY TONIGHT</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:900;line-height:1.2;color:#ffffff;padding:6px 0 8px 0;">Two minutes: read a frontier-scale training run.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#ffffff;">Prelude 9B’s entire training run is public. Open the OpenEuroLLM announcement, follow the Weights &amp; Biases link, and scroll the actual loss curves of a 10-trillion-token training run on a supercomputer - the data catalogue and eval dashboards are linked from the same page. No account needed to look.</div>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:16px 0 8px 0;">
+<div style="background:#ffffff;border:2px dashed #625E57;border-radius:14px;padding:14px 18px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#625E57;">
+<b style="color:#151515;">What this issue could not see.</b> Cloudflare’s acceleration is its own decision, citing AI-accelerated research and the government statement; the discoveries behind that statement remain unpublished, and its 73% figure and 2027 timeline are its own numbers. The ~60% Tranco figure in the GAP comes from Quantum Aether’s count via Latacora’s blog. OpenEuroLLM’s benchmark tables are the consortium’s own evaluations, and Prelude is a base model, not a chat model. Raschka’s lag is one index (Artificial Analysis Progress Index v1), his method, with his caveats. Tailscale’s protocol review by Deirdre Connolly is their claim; the protection covers device-to-device tunnels where both ends run 1.106+. MiniMax-M4’s repo promises weights “soon” - announced, not released. The video is Mitchell Hashimoto’s own demo on his channel, linked as a pointer; no affiliation with Superlogical is claimed. HN points are snapshots around 06:26 IST.</div>
+</td>
+</tr>
+
+<tr>
+<td style="padding:14px 0 0 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#625E57;line-height:1.5;">Images: credited in each report; source screenshots and announcement artwork, not our tests.</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
