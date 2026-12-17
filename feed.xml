@@ -3,6 +3,13 @@
 <title>The Diff: AI dev news, only what is verified</title>
 <link>https://thediff-news.github.io/</link>
 <description>Every issue of The Diff. What went viral in AI dev tools, and what nobody has noticed yet.</description>
+<item>
+<title>No. 075: Google’s new voice model listens while it talks</title>
+<link>https://thediff-news.github.io/issues/075/</link>
+<guid>https://thediff-news.github.io/issues/075/</guid>
+<pubDate>Thu, 17 Dec 2026 03:52:10 GMT</pubDate>
+<description>Gemini Live Duplex 1, desktop commands that stay local in Opensky, and the Azure Storage outage review.</description>
+</item>
 <item><title>No. 074: Google’s newest model answers in milliseconds without writing a word.</title><link>https://thediff-news.github.io/issues/074/</link><guid>https://thediff-news.github.io/issues/074/</guid><pubDate>Wed, 16 Dec 2026 03:49:06 GMT</pubDate><description>Google’s decision model, openpilot’s end-to-end 1.0, and the abc checks going green.</description></item>
 <item><title>No. 073: DeepSeek taught its cheapest model to use a computer. OpenAI shipped one that uses yours.</title><link>https://thediff-news.github.io/issues/073/</link><guid>https://thediff-news.github.io/issues/073/</guid><pubDate>Tue, 15 Dec 2026 03:59:56 GMT</pubDate><description>DeepSeek’s agent-ready Flash update, OpenAI’s Skydive for macOS, and Google’s always-on Gemini agent.</description></item>
 <item><title>No. 072: An old Echo Dot became the controller for a hometown game build.</title><link>https://thediff-news.github.io/issues/072/</link><guid>https://thediff-news.github.io/issues/072/</guid><pubDate>Mon, 14 Dec 2026 03:59:39 GMT</pubDate><description>A voice-built browser game, an M4 Linux alpha and a coding plugin that helped one model and hurt another.</description></item>
