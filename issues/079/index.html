@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Diff No. 079: A plugin lets TypeScript check a SQL import.</title>
+<meta name="description" content="A plugin lets TypeScript check a SQL import.">
+</head>
+<body style="margin:0;padding:0;background:#F3EEE4;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">A plugin lets TypeScript check a SQL import. Plus the quiet ones nobody talks about.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3EEE4" style="background:#F3EEE4;">
+<tr>
+<td align="center" style="padding:22px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;table-layout:fixed;">
+<tr>
+<td style="padding:0 0 14px 0;font:700 14px/1 system-ui,sans-serif;">
+<a href="../../" style="color:#151515;text-decoration:none">&larr; All issues</a>
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 12px 0;">
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 14px 0;">
+<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:46px;font-weight:900;letter-spacing:-2px;color:#151515;">The Diff</span> &nbsp;<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">No. 079</span>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;padding-top:4px;">Monday, 21 December 2026 &nbsp;·&nbsp; AI dev news, only what is verified</div>
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 18px 0;">
+<img src="https://devblogs.microsoft.com/typescript/wp-content/uploads/sites/11/2026/12/ts7-1-stable-1.png" alt="Artwork from Microsoft’s TypeScript 7.1 announcement" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:18px;">
+</td>
+</tr>
+<tr>
+<td style="padding:0 0 12px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.8px;color:#151515;margin:0 0 14px 0;">A plugin lets TypeScript check a SQL import.</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Colin McDonnell shows TypeScript catching a reference to a column that doesn’t exist in a <code style="font-family:Menlo,Consolas,monospace;font-size:.88em;background:#EAE3D6;padding:1px 5px;border-radius:5px;">.sql</code> file. The compiler didn’t learn SQL. A plugin gave it a TypeScript view of the query and mapped the error back to the source. Microsoft shipped the plugin interface on Dec 17; the essay reached Hacker News on Dec 20.</p>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Also today: Google opens Antigravity’s cloud agents to free accounts, and Bun explains why compiling Claude Code ahead of time cut memory in its tests.</p>
+<p style="margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:19px;font-weight:800;color:#F54E00;">The editor finding the same error as CI is the useful part. Which plugin both run is the part to check.</p>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 0 0 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#151515;padding-bottom:6px;">IN THIS ISSUE</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding:10px 0;border-top:1px solid #E0D8C8;" width="132" valign="middle">
+<img src="https://www.typescriptlang.org/images/docs/content-mappers/vue-hover-1.png" width="120" alt="◆ TypeScript sees inside a SQL import." style="display:block;width:120px;height:auto;border:0;border-radius:10px;">
+</td>
+<td style="padding:10px 0 10px 12px;border-top:1px solid #E0D8C8;" valign="middle">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;color:#F54E00;">01</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:900;line-height:1.2;color:#151515;">◆ TypeScript sees inside a SQL import.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#625E57;">A content mapper gives the compiler a typed view of files it does not understand on its own.</div>
+</td>
+</tr>
+<tr>
+<td style="padding:10px 0;border-top:1px solid #E0D8C8;" width="132" valign="middle">
+<img src="https://antigravity.google/assets/image/docs/remote-agents/app-create-remote-project.png" width="120" alt="◆ Google’s cloud agents can keep working after you shut the laptop." style="display:block;width:120px;height:auto;border:0;border-radius:10px;">
+</td>
+<td style="padding:10px 0 10px 12px;border-top:1px solid #E0D8C8;" valign="middle">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;color:#7A3DDB;">02</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:900;line-height:1.2;color:#151515;">◆ Google’s cloud agents can keep working after you shut the laptop.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#625E57;">Google now lists Remote Agents on all personal Antigravity plans, including Free.</div>
+</td>
+</tr>
+<tr>
+<td style="padding:10px 0;border-top:1px solid #E0D8C8;" width="132" valign="middle">
+<img src="https://bun.com/og/blog/bun-v1.5.png" width="120" alt="◆ Bun tried compiling Claude Code before it starts." style="display:block;width:120px;height:auto;border:0;border-radius:10px;">
+</td>
+<td style="padding:10px 0 10px 12px;border-top:1px solid #E0D8C8;" valign="middle">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;color:#7A3DDB;">03</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:900;line-height:1.2;color:#151515;">◆ Bun tried compiling Claude Code before it starts.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#625E57;">Bun reports lower memory and CPU use for that CLI, but throughput fell in one warm server test.</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 0 6px 0;">
+<div style="background:#F54E00;border-radius:14px;padding:16px 20px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:900;letter-spacing:1px;color:#ffffff;">◆ VIRAL</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;color:#ffffff;padding-top:3px;">The loud ones on Hacker News. Numbers are a morning snapshot.</div>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:26px 0 8px 0;">
+<img src="https://www.typescriptlang.org/images/docs/content-mappers/vue-hover-1.png" alt="Microsoft’s VS Code screenshot showing a hover type inside a Vue file" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;">
+<div style="padding:14px 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">01</span> &nbsp;<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;font-weight:700;">Microsoft, Dec 17 · 551 HN points at 06:01 IST</span>
+</div>
+<h2 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.6px;color:#151515;margin:6px 0 6px 0;">◆ TypeScript sees inside a SQL import.</h2>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;color:#625E57;margin:0 0 16px 0;">A content mapper gives the compiler a typed view of files it does not understand on its own.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">SCENE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">In Colin McDonnell’s walkthrough, a query refers to a column that isn’t in the database schema. The error appears in the SQL file, and TypeScript can see the query’s result type where it is imported.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#F54E00;margin:0 0 3px 0;">THE THING</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">TypeScript 7.1 lets plugins called content mappers return a virtual TypeScript representation and map diagnostics back to a source file. Microsoft shows Vue, Astro, and CSS Modules in one project. To run mappers on the command line you must explicitly allow external code; VS Code requires workspace trust and mapper permission.</p>
+<div style="background:#FFF1B8;border-radius:12px;padding:14px 16px;margin:0 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#151515;margin:0 0 4px 0;">✂️ STEAL IT</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">In a trusted toy repo, use a mapper you trust and intentionally reference a missing field. Compare where the editor and CI flag it. Your app still needs its own way to load that file at runtime.</p>
+</div>
+<div style="border:2px solid #151515;border-radius:12px;padding:12px 14px;margin:2px 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#12B76A;color:#ffffff;padding:4px 10px;border-radius:99px;">Try today</span> <span style="font-size:12px;font-weight:900;letter-spacing:1px;color:#625E57;">&nbsp;VERDICT</span>
+</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#151515;">Try one file type in a sandbox before adding a mapper to every build. Treat it like a dependency that executes code.</p>
+</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;">
+<a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/" style="color:#151515;font-weight:700;">Microsoft release and demo</a> &nbsp;·&nbsp; <a href="https://colinhacks.com/essays/typescript-content-mappers" style="color:#151515;font-weight:700;">The SQL example</a> &nbsp;·&nbsp; <a href="https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html" style="color:#151515;font-weight:700;">Mapper handbook</a> &nbsp;·&nbsp; <a href="https://news.ycombinator.com/item?id=50974454" style="color:#151515;font-weight:700;">HN discussion</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 0 6px 0;">
+<div style="background:#7A3DDB;border-radius:14px;padding:16px 20px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:900;letter-spacing:1px;color:#ffffff;">◆ UNDER THE RADAR</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;color:#ffffff;padding-top:3px;">Quiet tools and field reports worth your time.</div>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:26px 0 8px 0;">
+<img src="https://antigravity.google/assets/image/docs/remote-agents/app-create-remote-project.png" alt="Google’s Antigravity project dialog with the Remote tab selected" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;">
+<div style="padding:14px 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">02</span> &nbsp;<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;font-weight:700;">Google docs · Dec 20 rollout reported by 9to5Google</span>
+</div>
+<h2 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.6px;color:#151515;margin:6px 0 6px 0;">◆ Google’s cloud agents can keep working after you shut the laptop.</h2>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;color:#625E57;margin:0 0 16px 0;">Google now lists Remote Agents on all personal Antigravity plans, including Free.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#7A3DDB;margin:0 0 3px 0;">SCENE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Pick a GitHub repo in Antigravity, start a remote session, then close the browser. Google says the session runs in a cloud environment and can keep going while your computer sleeps.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#7A3DDB;margin:0 0 3px 0;">THE THING</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Google’s docs now list Remote Agents for all personal plans. Work accounts have separate eligibility and admin controls. Starting a session remotely is not the same as scheduling a cloud automation: scheduled automations still require an eligible paid plan or workspace.</p>
+<div style="border:2px solid #151515;border-radius:12px;padding:12px 14px;margin:2px 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#FFD60A;color:#151515;padding:4px 10px;border-radius:99px;">Watch</span> <span style="font-size:12px;font-weight:900;letter-spacing:1px;color:#625E57;">&nbsp;VERDICT</span>
+</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#151515;">Start with a throwaway repo. See what the agent can read and change before connecting real project files.</p>
+</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;">
+<a href="https://antigravity.google/docs/remote-agents/" style="color:#151515;font-weight:700;">Google’s Remote Agents docs</a> &nbsp;·&nbsp; <a href="https://9to5google.com/2026/12/20/google-antigravity-custom-themes-remote-agents/" style="color:#151515;font-weight:700;">Dec 20 rollout report</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:26px 0 8px 0;">
+<img src="https://bun.com/og/blog/bun-v1.5.png" alt="Bun’s release artwork for Bun 1.5" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;">
+<div style="padding:14px 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#151515;color:#ffffff;padding:4px 10px;border-radius:99px;">03</span> &nbsp;<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;font-weight:700;">Bun, Dec 18 · vendor measurements</span>
+</div>
+<h2 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.6px;color:#151515;margin:6px 0 6px 0;">◆ Bun tried compiling Claude Code before it starts.</h2>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;color:#625E57;margin:0 0 16px 0;">Bun reports lower memory and CPU use for that CLI, but throughput fell in one warm server test.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#7A3DDB;margin:0 0 3px 0;">SCENE</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">The Bun team says it switched Claude Code from just-in-time compilation to compiling ahead of time in v2.1.339. In that comparison, Bun reports 40% less memory and CPU use and a 20% faster startup.</p>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;color:#7A3DDB;margin:0 0 3px 0;">THE THING</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#151515;">Bun 1.5 exposes that ahead-of-time compiler for JavaScript and TypeScript. Its tests do not say that every app gets faster: Bun reports that warm throughput in its Hono server test was 11% slower than with its just-in-time compiler.</p>
+<div style="border:2px solid #151515;border-radius:12px;padding:12px 14px;margin:2px 0 14px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px 0;">
+<span style="display:inline-block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;background:#FFD60A;color:#151515;padding:4px 10px;border-radius:99px;">Watch</span> <span style="font-size:12px;font-weight:900;letter-spacing:1px;color:#625E57;">&nbsp;VERDICT</span>
+</div>
+<p style="margin:0 0 0px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#151515;">Start with a CLI people open and close. Measure startup and peak memory on your own machine; measure warm throughput separately if it is a server.</p>
+</div>
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;">
+<a href="https://bun.com/blog/bun-v1.5" style="color:#151515;font-weight:700;">Bun release and benchmarks</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=pDpmOVHI0ls" style="color:#151515;font-weight:700;">Official Bun release walkthrough</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 0 8px 0;">
+<div style="background:#ffffff;border:2px solid #151515;border-radius:14px;padding:18px 20px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#F54E00;padding-bottom:8px;">◆ THE ATTENTION GAP</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#625E57;margin:0 0 10px 0;">One discussion, two signals: the TypeScript mapper essay was posted to Hacker News on Dec 20. These counts say nothing about how many teams adopted the feature.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding:3px 8px 3px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#151515;" width="38%">HN points</td>
+<td style="padding:3px 0;" width="40%">
+<div style="height:14px;width:100%;background:#F54E00;border-radius:7px;">
+</div>
+</td>
+<td style="padding:3px 0 3px 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#151515;" align="right">551</td>
+</tr>
+<tr>
+<td style="padding:3px 8px 3px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#151515;" width="38%">HN comments</td>
+<td style="padding:3px 0;" width="40%">
+<div style="height:14px;width:25%;background:#7A3DDB;border-radius:7px;">
+</div>
+</td>
+<td style="padding:3px 0 3px 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#151515;" align="right">140</td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:22px 0 8px 0;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#151515;padding-bottom:8px;">ALSO ON THE RADAR</div>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>Qwen Code shipped a CLI before one of its downloads.</b> Qwen’s v0.30.8 notes say its matching managed runtime was not published. The issue has closed and v0.30.9 is out. Closure alone does not tell us whether a fresh managed install now works. <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8" style="color:#151515;font-weight:700;">Release and warning →</a>
+</p>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>Claude makes MCP-server skills available by default on more personal plans.</b> Anthropic says Pro, Max and Ultra get them by default. Eligible Team and Enterprise users default on Jan 21, 2027; admins can keep them off. <a href="https://claude.com/changelog/skills-from-mcp-servers-are-generally-available" style="color:#151515;font-weight:700;">Claude changelog →</a>
+</p>
+<p style="margin:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#151515;">
+<b>OpenCode defaults to Helium for new Google AI plan sessions.</b> Version 2.6.5 picks Helium at high effort on new sessions and native terminal sign-ins. A default you already configured wins; Hydrogen is still selectable. <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5" style="color:#151515;font-weight:700;">Release notes →</a>
+</p>
+</td>
+</tr>
+
+<tr>
+<td style="padding:12px 0 8px 0;">
+<div style="background:#F54E00;border-radius:14px;padding:20px 22px;">
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#ffffff;">◆ ONE THING TO TRY TONIGHT</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:900;line-height:1.2;color:#ffffff;padding:6px 0 8px 0;">Make the editor and CI disagree on purpose.</div>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#ffffff;">In a toy project, import a Vue or SQL fixture through a trusted content mapper and make one type mistake. Run the editor check and the CI compiler. If only one reports it, check what runs the mapper before you rely on the new import.</div>
+</div>
+</td>
+</tr>
+<tr>
+<td style="padding:16px 0 8px 0;">
+<div style="background:#ffffff;border:2px dashed #625E57;border-radius:14px;padding:14px 18px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#625E57;">
+<b style="color:#151515;">What this issue could not see.</b> The TypeScript example is the author’s demo, Antigravity availability is from Google’s docs, and Bun’s figures come from Bun’s own tests. We did not run these tools or verify a fresh Qwen managed install. HN counts are a Dec 21 morning snapshot. Direct X and Reddit coverage was unavailable; web search and HN do not measure their virality. We linked the official Bun walkthrough as release evidence, not as a viral video pick.</div>
+</td>
+</tr>
+
+<tr>
+<td style="padding:14px 0 0 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#625E57;line-height:1.5;">Images: credited in each report; source screenshots and announcement artwork, not our tests.</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
